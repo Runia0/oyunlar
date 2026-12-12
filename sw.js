@@ -1,8 +1,8 @@
 // Modern tarayıcılar için çevrimdışı önbellek (iOS 9 bunun yerine offline.appcache kullanır)
-var CACHE = 'oyunlar-v1';
+var CACHE = 'oyunlar-v2';
 var GAMES = ['2048', 'yilan', 'bloklar', 'mayin', 'sudoku', 'kelime', 'kanat', 'tugla', 'hafiza',
   'xox', 'dortlu', 'kaydirmaca', 'kostebek', 'renk', 'isiklar', 'pong'];
-var FILES = ['./', 'index.html', 'style.css', 'core.js', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest']
+var FILES = ['./', 'index.html', 'style.css', 'core.js', 'icon-180.png', 'logo.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest']
   .concat(GAMES.map(function (g) { return 'games/' + g + '.js'; }));
 
 self.addEventListener('install', function (e) {

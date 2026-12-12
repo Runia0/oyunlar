@@ -78,6 +78,8 @@ button { font-family: inherit; }
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.menu-pp { display: block; width: 64px; height: 64px; margin: 2px auto 8px; border-radius: 16px; box-shadow: 0 4px 18px rgba(61, 255, 140, .18); }
+.foot-pp { width: 18px; height: 18px; border-radius: 5px; vertical-align: -4px; margin-right: 6px; }
 .menu-sub { color: #a3968a; font-size: 13px; margin-top: 2px; }
 
 .cards { display: flex; flex-wrap: wrap; max-width: 600px; margin: 0 auto; }
