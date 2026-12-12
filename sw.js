@@ -1,0 +1,21 @@
+// Modern tarayıcılar için çevrimdışı önbellek (iOS 9 bunun yerine offline.appcache kullanır)
+var CACHE = 'oyunlar-v1';
+var GAMES = ['2048', 'yilan', 'bloklar', 'mayin', 'sudoku', 'kelime', 'kanat', 'tugla', 'hafiza',
+  'xox', 'dortlu', 'kaydirmaca', 'kostebek', 'renk', 'isiklar', 'pong'];
+var FILES = ['./', 'index.html', 'style.css', 'core.js', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest']
+  .concat(GAMES.map(function (g) { return 'games/' + g + '.js'; }));
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
+  self.skipWaiting();
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }));
+  self.clients.claim();
+});
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (hit) { return hit || fetch(e.request); }));
+});

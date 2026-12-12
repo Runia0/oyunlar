@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr" manifest="offline.appcache">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Runia0 Oyunlar</title>
+  <meta name="description" content="Runia0 Oyunlar — 2048, Yılan, Sudoku, Mayın Tarlası, Bloklar ve daha fazlası. İnternetsiz oynanabilen mini oyun koleksiyonu.">
+  <meta name="theme-color" content="#14110f">
+
+  <!-- iPhone ana ekran uygulaması -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Oyunlar">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ana menü -->
+  <div id="menu">
+    <div class="menu-head">
+      <button id="sound" class="icon-btn" title="Ses">🔊</button>
+      <div class="menu-title">Runia0 Oyunlar</div>
+      <div class="menu-sub">Bir oyun seç · internetsiz oynanır</div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="menu-foot">Made by <a href="https://github.com/Runia0" target="_blank" rel="noopener">Runia0</a></div>
+  </div>
+
+  <!-- Oyun ekranı -->
+  <div id="game" style="display:none">
+    <div class="g-head">
+      <button id="back" class="back">‹ Menü</button>
+      <div id="g-title" class="g-title"></div>
+      <div id="g-status" class="g-status"></div>
+    </div>
+    <div id="stage"></div>
+    <div id="overlay" style="display:none"></div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="games/2048.js"></script>
+  <script src="games/yilan.js"></script>
+  <script src="games/bloklar.js"></script>
+  <script src="games/mayin.js"></script>
+  <script src="games/sudoku.js"></script>
+  <script src="games/kelime.js"></script>
+  <script src="games/kanat.js"></script>
+  <script src="games/tugla.js"></script>
+  <script src="games/hafiza.js"></script>
+  <script src="games/xox.js"></script>
+  <script src="games/dortlu.js"></script>
+  <script src="games/kaydirmaca.js"></script>
+  <script src="games/kostebek.js"></script>
+  <script src="games/renk.js"></script>
+  <script src="games/isiklar.js"></script>
+  <script src="games/pong.js"></script>
+  <script>R.init();</script>
+</body>
+</html>

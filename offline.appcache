@@ -1,0 +1,27 @@
+CACHE MANIFEST
+# Runia0 Oyunlar — v1 (dosyaları değiştirince bu sürümü artır)
+
+CACHE:
+index.html
+style.css
+core.js
+games/2048.js
+games/yilan.js
+games/bloklar.js
+games/mayin.js
+games/sudoku.js
+games/kelime.js
+games/kanat.js
+games/tugla.js
+games/hafiza.js
+games/xox.js
+games/dortlu.js
+games/kaydirmaca.js
+games/kostebek.js
+games/renk.js
+games/isiklar.js
+games/pong.js
+icon-180.png
+
+NETWORK:
+*
