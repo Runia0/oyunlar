@@ -1,6 +1,6 @@
 # Runia0 Oyunlar
 
-Tek uygulamada **16 mini oyun**. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
+Tek uygulamada **17 mini oyun**. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
 
 ## Oyunlar
 
@@ -22,6 +22,7 @@ Tek uygulamada **16 mini oyun**. Saf HTML, CSS ve JavaScript ile yazıldı, hiç
 | 🟢 | **Renk Sırası** | Yanan renklerin sırasını hatırla |
 | 💡 | **Işıklar** | Tüm ışıkları söndür, seviye seviye zorlaşır |
 | 🏓 | **Pong** | Bilgisayara karşı, 7 sayı alan kazanır |
+| 🌀 | **Ters Labirent** | Topu değil labirenti döndür. 7 dünyada 200 bölüm, dikenler ve yıldızlar |
 
 Rekorlar ve kaldığın yer cihazda saklanıyor. Ses sağ üstteki 🔊 düğmesiyle açılıp kapanıyor.
 

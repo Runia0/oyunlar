@@ -267,3 +267,29 @@ canvas { display: block; border-radius: 10px; }
 .pad .btn { width: 56px; height: 48px; padding: 0; font-size: 22px; margin: 0 4px; }
 
 @media (max-width: 360px) { .menu-title { font-size: 26px; } }
+
+/* Ters Labirent */
+.tl-wrap { position: relative; }
+.tl-board { position: relative; border-radius: 12px; -webkit-transition: -webkit-transform .32s cubic-bezier(.4,0,.2,1); transition: transform .32s cubic-bezier(.4,0,.2,1); }
+.tl-board canvas { border-radius: 12px; }
+.tl-ball { position: absolute; top: 0; left: 0; z-index: 2; }
+.tl-ball i { display: block; width: 100%; height: 100%; border-radius: 50%;
+  background: #ffb054; background: radial-gradient(circle at 35% 30%, #fff 0%, #ffd27a 30%, #ff8a3d 75%, #c45a1e 100%);
+  box-shadow: 0 0 12px rgba(255, 170, 80, .7); }
+.tl-ball.sink i { -webkit-animation: tlsink .45s ease-in forwards; animation: tlsink .45s ease-in forwards; }
+.tl-ball.pop i { -webkit-animation: tlpop .4s ease-out forwards; animation: tlpop .4s ease-out forwards; }
+@-webkit-keyframes tlsink { to { -webkit-transform: scale(0) rotate(180deg); opacity: .2; } }
+@keyframes tlsink { to { transform: scale(0) rotate(180deg); opacity: .2; } }
+@-webkit-keyframes tlpop { 50% { -webkit-transform: scale(1.6); background: #ff4d4d; } 100% { -webkit-transform: scale(2); opacity: 0; } }
+@keyframes tlpop { 50% { transform: scale(1.6); background: #ff4d4d; } 100% { transform: scale(2); opacity: 0; } }
+.tl-rot { width: 56px; height: 46px; padding: 0; font-size: 24px; }
+.tl-picker { text-align: center; }
+.tl-ph { font-weight: 800; font-size: 17px; margin-bottom: 10px; }
+.tl-ph span { color: #a3968a; font-size: 13px; margin-left: 6px; }
+.tl-grid { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto; }
+.tl-lv { margin: 3px; border: 2px solid #ff9f45; border-radius: 10px; background: #221d19; color: #f4ece4; font-weight: 800; font-size: 15px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; cursor: pointer; padding: 0; }
+.tl-lv small { font-size: 9px; color: #ffcf6b; letter-spacing: -1px; }
+.tl-lv.locked { opacity: .35; }
+.tl-stars { font-size: 32px; color: #ffcf6b; letter-spacing: 4px; }
+.tl-stars span { color: #3a322c; }

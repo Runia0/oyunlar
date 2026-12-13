@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Runia0 Oyunlar — v2 (dosyaları değiştirince bu sürümü artır)
+# Runia0 Oyunlar — v3 (dosyaları değiştirince bu sürümü artır)
 
 CACHE:
 index.html
@@ -21,6 +21,7 @@ games/kostebek.js
 games/renk.js
 games/isiklar.js
 games/pong.js
+games/ters.js
 icon-180.png
 logo.png
 
