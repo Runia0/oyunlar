@@ -19,7 +19,7 @@ Seçimlerinin kalıcı olduğu, zor ve çok sonlu hikayeler. İstatistikler (can
 | 🏝️ | **Issız Ada** | Hayatta kalma |
 | 🧱 | **72 Saat** | Deprem, enkaz altında hayatta kalma (gerçek güvenlik bilgileriyle) |
 
-Yeni hikaye eklemek için `games/_hikaye.js` dosyasının başındaki formatı kullan: `R.story({ ... })`.
+Yeni hikaye eklemek için `games/hikaye_motoru.js` dosyasının başındaki formatı kullan: `R.story({ ... })`.
 
 ## Oyunlar
 
