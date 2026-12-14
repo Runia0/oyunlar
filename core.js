@@ -285,9 +285,41 @@
     return b === null ? '' : 'En iyi: ' + b;
   }
 
+  // Kategoriler: oyun kaydında cat verilmemişse buradan bulunur
+  var FILTERS = [
+    { id: 'hepsi', name: 'Hepsi' }, { id: 'aksiyon', name: '⚡ Aksiyon' }, { id: 'bulmaca', name: '🧩 Bulmaca' },
+    { id: 'masa', name: '♟️ Masa & Kart' }, { id: 'kelime', name: '🔤 Kelime & Zekâ' }
+  ];
+  var DEFAULT_CAT = {
+    '2048': 'bulmaca', yilan: 'aksiyon', bloklar: 'aksiyon', mayin: 'bulmaca', sudoku: 'bulmaca', kelime: 'kelime',
+    kanat: 'aksiyon', tugla: 'aksiyon', hafiza: 'kelime', xox: 'masa', dortlu: 'masa', kaydirmaca: 'bulmaca',
+    kostebek: 'aksiyon', renk: 'kelime', isiklar: 'bulmaca', pong: 'aksiyon', ters: 'bulmaca'
+  };
+  var filter = R.store.get('filter', 'hepsi');
+  var filtersEl = $('filters');
+
+  function buildFilters() {
+    if (!filtersEl) return;
+    filtersEl.innerHTML = '';
+    FILTERS.forEach(function (f) {
+      var n = f.id === 'hepsi' ? R.games.length : R.games.filter(function (g) { return catOf(g) === f.id; }).length;
+      var b = R.el('button', 'fchip' + (f.id === filter ? ' on' : ''), f.name + ' <span>' + n + '</span>');
+      b.addEventListener('click', function () {
+        filter = f.id;
+        R.store.set('filter', filter);
+        buildMenu();
+        menuEl.scrollTop = 0;
+      }, false);
+      filtersEl.appendChild(b);
+    });
+  }
+  function catOf(g) { return g.cat || DEFAULT_CAT[g.id] || 'bulmaca'; }
+
   function buildMenu() {
+    buildFilters();
     cardsEl.innerHTML = '';
     R.games.forEach(function (g) {
+      if (filter !== 'hepsi' && catOf(g) !== filter) return;
       var c = R.el('div', 'card');
       c.style.borderTopColor = g.color;
       c.appendChild(R.el('div', 'card-icon', g.icon));

@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Runia0 Oyunlar — v3 (dosyaları değiştirince bu sürümü artır)
+# Runia0 Oyunlar — v4 (dosyaları değiştirince bu sürümü artır)
 
 CACHE:
 index.html
@@ -22,6 +22,28 @@ games/renk.js
 games/isiklar.js
 games/pong.js
 games/ters.js
+games/adam.js
+games/nonogram.js
+games/kelimeavi.js
+games/sifre.js
+games/su.js
+games/yalniz.js
+games/hanoi.js
+games/matematik.js
+games/reversi.js
+games/mangala.js
+games/solitaire.js
+games/kutu.js
+games/dama.js
+games/uzay.js
+games/kule.js
+games/zipla.js
+games/seker.js
+games/siyahkare.js
+games/kosu.js
+games/yolugec.js
+games/kum.js
+games/refleks.js
 icon-180.png
 logo.png
 

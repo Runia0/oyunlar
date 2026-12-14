@@ -1,6 +1,6 @@
 # Runia0 Oyunlar
 
-Tek uygulamada **17 mini oyun**. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
+Tek uygulamada **39 oyun**. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
 
 ## Oyunlar
 
@@ -23,8 +23,30 @@ Tek uygulamada **17 mini oyun**. Saf HTML, CSS ve JavaScript ile yazıldı, hiç
 | 💡 | **Işıklar** | Tüm ışıkları söndür, seviye seviye zorlaşır |
 | 🏓 | **Pong** | Bilgisayara karşı, 7 sayı alan kazanır |
 | 🌀 | **Ters Labirent** | Topu değil labirenti döndür. 7 dünyada 200 bölüm, dikenler ve yıldızlar |
+| 🪢 | **Adam Asmaca** | 5 kategoride Türkçe kelimeler |
+| 🖼️ | **Nonogram** | Sayı ipuçlarıyla gizli resmi boya (5×5, 8×8, 10×10) |
+| 🔎 | **Kelime Avı** | Harf tablosunda gizli kelimeleri bul |
+| 🔐 | **Şifre Kır** | 8 denemede 4 renkli şifreyi çöz (Mastermind) |
+| 🧪 | **Su Sıralama** | Renkli suları tüplere ayır, sonsuz bölüm |
+| ⚪ | **Yalnız Taş** | Taşların üstünden atlayarak tek taş bırak |
+| 🗼 | **Hanoi Kulesi** | 3–8 disk, en az hamleyle taşı |
+| ➗ | **Matematik Yarışı** | 60 saniyede kaç işlem? |
+| ⚫ | **Reversi** | 3 zorlukta bilgisayara karşı |
+| 🫘 | **Mangala** | Geleneksel Türk zekâ oyunu, bilgisayara karşı |
+| 🂡 | **Solitaire** | Klasik iskambil falı, tek dokunuşla taşıma |
+| 🔲 | **Kutu Kapmaca** | Çizgi çek, kutuyu kap |
+| 🟤 | **Türk Daması** | Gerçek kurallarla, zorunlu alma ve dama |
+| 🚀 | **Uzay Savaşı** | Dalga dalga düşmanlar, güçlendirmeler |
+| 🏗️ | **Kule** | Doğru anda dokun, blokları diz |
+| 🐸 | **Zıpla** | Platformlarda yüksel, telefonu eğerek de oynanır |
+| 🍬 | **Şeker Patlat** | 3'lü eşleştirme, bölüm bölüm |
+| 🎹 | **Siyah Kare** | Sadece siyah karelere dokun |
+| 🦖 | **Koşu** | Engellerin üstünden zıpla |
+| 🐔 | **Yolu Geç** | Arabalardan ve nehirden geç |
+| ⏳ | **Kum Havuzu** | Kum, su, ateş, lav, bitki simülasyonu |
+| ⚡ | **Refleks** | Tepki süreni milisaniyeyle ölç |
 
-Rekorlar ve kaldığın yer cihazda saklanıyor. Ses sağ üstteki 🔊 düğmesiyle açılıp kapanıyor.
+Menüdeki filtrelerle oyunları Aksiyon, Bulmaca, Masa & Kart ve Kelime & Zekâ olarak ayırabilirsin. Rekorlar ve kaldığın yer cihazda saklanıyor. Ses sağ üstteki 🔊 düğmesiyle açılıp kapanıyor.
 
 ## iPhone'a uygulama gibi kurma (internetsiz)
 
