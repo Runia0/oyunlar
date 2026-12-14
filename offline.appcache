@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Runia0 Oyunlar — v10 (dosyaları değiştirince bu sürümü artır)
+# Runia0 Oyunlar — v11 (dosyaları değiştirince bu sürümü artır)
 
 CACHE:
 index.html
@@ -16,6 +16,16 @@ games/hk_kacis.js
 games/hk_saatci.js
 games/hk_issiz.js
 games/hk_enkaz.js
+games/hk_sehir.js
+games/hk_siper.js
+games/hk_vapur.js
+games/hk_mars.js
+games/hk_kuyu.js
+games/hk_mahkeme.js
+games/hk_korsan.js
+games/hk_casus.js
+games/hk_kale.js
+games/hk_asansor.js
 games/2048.js
 games/yilan.js
 games/bloklar.js
@@ -70,6 +80,18 @@ games/sokoban.js
 games/boru.js
 games/topatar.js
 games/balon.js
+games/satranc.js
+games/pisti.js
+games/zombi.js
+games/hayalet.js
+games/istilaci.js
+games/labirent.js
+games/spor.js
+games/hiz.js
+games/zeka.js
+games/izgara.js
+games/quiz_motoru.js
+games/quizler.js
 icon-180.png
 logo.png
 

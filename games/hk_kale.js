@@ -1,0 +1,30 @@
+R.story({
+  id: 'kale', name: 'Kuşatma', icon: '🏰', color: '#bcaaa4', desc: 'Ortaçağ · strateji · kuşatma',
+  intro: 'Kalenin komutanı öldü, emir sende. Dışarıda düşman ordusu, içeride aç bir halk. Erzak ya da moral biterse kale düşer.',
+  bg: 'radial-gradient(ellipse at top, #22201b, #080706 70%)',
+  stats: { erzak: 3, moral: 3, asker: 2 }, show: [['erzak', '🍞'], ['moral', '🛡️'], ['asker', '⚔️']], lethal: ['erzak', 'moral'], death: 'olum', start: 'k1',
+  nodes: {
+    k1: { e: '🏰', t: '<p>Düşman elçisi kapının önünde: <i>"Teslim olun, kimseye dokunmayız. Direnirseniz kimse sağ kalmaz."</i> Yardım ordusu en erken üç gün sonra gelir.</p>',
+      c: [{ t: 'Reddet, direnişi ilan et', to: 'k2', fx: { moral: 1 } }, { t: 'Zaman kazanmak için müzakereye başla', to: 'k2', set: 'muzakere' }, { t: 'Teslim ol', to: 'e_teslim' }] },
+    k2: { e: '🌾', t: '<p>İlk gece. Ambarlar yarı boş. Halk sarayın önünde toplanmış.</p>',
+      c: [{ t: 'Erzağı herkese eşit dağıt', to: 'k3', fx: { erzak: -1, moral: 1 } }, { t: 'Önce askerleri doyur', to: 'k3', fx: { moral: -1 } }, { t: 'Gece yarısı gizli bir erzak baskını düzenle', to: 'k3', ch: 0.5, fail: 'k2f', fx: { erzak: 2 } }] },
+    k2f: { e: '🔥', t: '<p>Baskın ekibi pusuya düştü. Birkaç asker kaybettin.</p>',
+      c: [{ t: 'Geri çekil', to: 'k3', fx: { asker: -1, moral: -1 } }] },
+    k3: { e: '🪨', t: '<p>İkinci gün. Düşman mancınıkları doğu surunu dövüyor. Sur çatlıyor!</p>',
+      timer: 11, to: 'k3t',
+      c: [{ t: 'Surun arkasına ikinci bir duvar ördür', to: 'k4', fx: { erzak: -1 } }, { t: 'Gece çıkıp mancınıkları yak', to: 'k4', ch: 0.45, bonus: 'asker', fail: 'k3f', fx: { moral: 2 } }, { t: 'Okçuları doğuya topla', to: 'k4' }] },
+    k3t: { e: '💥', t: '<p>Sur çöküyor! Düşman gediğe yükleniyor.</p>',
+      c: [{ t: 'Gediği savun', to: 'k4', fx: { asker: -1, moral: -1 } }] },
+    k3f: { e: '⚔️', t: '<p>Çıkış ekibi geri püskürtüldü. Mancınıklar sağlam.</p>',
+      c: [{ t: 'İçeri çekil', to: 'k4', fx: { moral: -1 } }] },
+    k4: { e: '🕯️', t: '<p>Üçüncü gece. Bir hain yakalandı: kalenin arka kapısını düşmana açacakmış. <i>"Ailem açtı, onları doyurmak için yaptım,"</i> diyor.</p>',
+      c: [{ t: 'Affet, ailesine erzak ver', to: 'k5', fx: { erzak: -1, moral: 1 }, set: 'af' }, { t: 'Herkesin önünde cezalandır', to: 'k5', fx: { moral: -1 } }, { t: 'Onu düşmana sahte bilgi götürmek için kullan', to: 'k5', set: 'tuzak' }] },
+    k5: { e: '🌄', t: '<p>Dördüncü sabah. Ufukta toz bulutu: yardım ordusu mu, düşman takviyesi mi?</p>',
+      c: [{ t: 'Sahte bilgiyle düşmanı arka kapıya çek, kıskaca al', nf: 'tuzak', to: 'e_zafer' }, { t: 'Kapıları açıp yardım ordusuyla birlikte saldır', min: { asker: 2 }, to: 'e_zafer' }, { t: 'Surlarda bekle', min: { moral: 2 }, to: 'e_kurtulus' }, { t: 'Halkı gizli tünelden kaçır', to: 'e_tunel' }] },
+    olum: { e: '🏳️', t: '<p>Aç ve umutsuz halk kapıları açıyor. Kale düşüyor. Tarih kitaplarında adın bir dipnot.</p>', end: { n: 'Kale düştü', k: 'bad' } },
+    e_teslim: { e: '🕊️', t: '<p>Teslim oluyorsun. Düşman sözünü kısmen tutuyor: halk yaşıyor ama özgür değil. Kimse senin adını anmıyor.</p>', end: { n: 'Teslim', k: 'mid' } },
+    e_zafer: { e: '🏆', t: '<p>Düşman iki ateş arasında kalıyor. Kuşatma kırılıyor. Halk surlara çıkıp adını haykırıyor.</p>', end: { n: 'Zafer', k: 'good' } },
+    e_kurtulus: { e: '🐎', t: '<p>Toz bulutu yardım ordusuymuş. Düşman çekiliyor. Kale ayakta. Yorgun ama ayakta.</p>', end: { n: 'Kurtuluş', k: 'good' } },
+    e_tunel: { e: '🚇', t: '<p>Halk gece tünelden kaçıyor. Kale düşüyor ama içinde kimse yok. Taşlar yeniden dikilir, insanlar dikilmez.</p>', end: { n: 'Tünel', k: 'mid' } }
+  }
+});

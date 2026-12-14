@@ -1,0 +1,32 @@
+R.story({
+  id: 'korsan', name: 'Korsan Adası', icon: '🏴‍☠️', color: '#ffca28', desc: 'Macera · hazine · ihanet',
+  intro: '1720, Ege. Bir korsan gemisinde tayfasın. Kaptan öldü, harita senin elinde. Tayfanın sadakati biterse isyan çıkar.',
+  bg: 'radial-gradient(ellipse at top, #10232a, #04090b 70%)',
+  stats: { sadakat: 3, altin: 0 }, show: [['sadakat', '⚓'], ['altin', '🪙']], lethal: ['sadakat'], death: 'olum', start: 'p1',
+  nodes: {
+    p1: { e: '🗺️', t: '<p>Kaptan son nefesinde haritayı sana verdi. Tayfa güvertede toplanmış. Lostromo <b>Kara Selim</b> kılıcına dayanıyor: <i>"Harita bana verilmeliydi."</i></p>',
+      c: [{ t: 'Haritayı herkese göster, hazineyi paylaşacağına yemin et', to: 'p2', fx: { sadakat: 1 } }, { t: 'Kara Selim\'i düelloya davet et', to: 'p2', ch: 0.5, fail: 'p1f', fx: { sadakat: 2 } }, { t: 'Haritayı sakla', to: 'p2', fx: { sadakat: -1 }, get: 'Harita' }] },
+    p1f: { e: '⚔️', t: '<p>Kara Selim seni yere seriyor ama öldürmüyor: <i>"Kaptan seni seviyordu. Şimdilik yaşa."</i> Tayfa homurdanıyor.</p>',
+      c: [{ t: 'Kalk, rotayı ver', to: 'p2', fx: { sadakat: -1 } }] },
+    p2: { e: '⛈️', t: '<p>Fırtına! Dalgalar güverteyi yalıyor. Dümenci denize düştü.</p>',
+      timer: 9, to: 'p2t',
+      c: [{ t: 'Dümene geç', to: 'p3', ch: 0.6, fail: 'p2t' }, { t: 'İp at, dümenciyi kurtar', to: 'p3', fx: { sadakat: 1 }, ch: 0.5, fail: 'p2t' }] },
+    p2t: { e: '🌊', t: '<p>Gemi bir kayaya sürtünüyor. Gövdede çatlak var. Bir kısım erzak denize gitti.</p>',
+      c: [{ t: 'Gemiyi kurtar', to: 'p3', fx: { sadakat: -1 } }] },
+    p3: { e: '🏝️', t: '<p>Haritadaki ada ufukta. Ama limanında bir İspanyol savaş gemisi demirli.</p>',
+      c: [{ t: 'Gece gizlice çıkarma yap', to: 'p4', ch: 0.6, fail: 'p3f' }, { t: 'Saldır!', to: 'p4', fx: { sadakat: -1, altin: 2 } }, { t: 'İspanyollarla anlaşma yap', to: 'p4', set: 'ispanyol' }] },
+    p3f: { e: '💣', t: '<p>Bir nöbetçi sizi gördü. Top atışları. Sandal parçalanıyor, kıyıya yüzerek çıkıyorsunuz.</p>',
+      c: [{ t: 'Adaya dal', to: 'p4', fx: { sadakat: -1 } }] },
+    p4: { e: '🏛️', t: '<p>Haritanın gösterdiği mağara. İçeride üç sandık: biri altın dolu, biri boş, biri bir mektup içeriyor. Kara Selim arkanda.</p>',
+      c: [{ t: 'Altın sandığını aç', to: 'p5', fx: { altin: 5 } }, { t: 'Mektubu oku', to: 'p4m' }] },
+    p4m: { e: '✉️', t: '<p>Kaptanın el yazısı: <i>"Bu hazine, köle gemilerinden kurtardığımız insanlarındı. Onları özgür bıraktığım limana götür."</i></p>',
+      c: [{ t: 'Mektubu tayfaya oku', to: 'p5', set: 'mektup' }, { t: 'Mektubu yak, altını al', to: 'p5', fx: { altin: 5 } }] },
+    p5: { e: '🗡️', t: '<p>Kara Selim kılıcını çekiyor: <i>"Altını bölüşmeyeceğiz. Hepsi benim."</i> Tayfa ikiye bölünmüş.</p>',
+      c: [{ t: 'Tayfaya kaptanın mektubunu hatırlat', nf: 'mektup', to: 'e_adil', min: { sadakat: 2 } }, { t: 'Kara Selim\'le dövüş', to: 'e_kaptan', ch: 0.5, bonus: 'sadakat', fail: 'olum' }, { t: 'İspanyolları çağır', nf: 'ispanyol', to: 'e_ihanet' }, { t: 'Altını Selim\'e bırak, git', to: 'e_yalniz' }] },
+    olum: { e: '🦈', t: '<p>Tayfa isyan ediyor. Seni bir sandala bindirip açık denize bırakıyorlar. Ufuk boş.</p>', end: { n: 'İsyan', k: 'bad' } },
+    e_adil: { e: '⛵', t: '<p>Tayfa mektubu dinleyince silahlarını indiriyor. Hazineyi kaptanın limanına götürüyorsunuz. Orada bir kasaba kurulmuş: senin adını taşıyan bir kasaba.</p>', end: { n: 'Kaptanın vasiyeti', k: 'good' } },
+    e_kaptan: { e: '🏴‍☠️', t: '<p>Kara Selim yere düşüyor. Tayfa sana "Kaptan" diyor. Altın senin. Ege\'nin en korkulan korsanı oldun.</p>', end: { n: 'Yeni kaptan', k: 'mid' } },
+    e_ihanet: { e: '⛓️', t: '<p>İspanyollar geliyor ama anlaşmaya uymuyorlar. Hepiniz zincire vuruluyorsunuz. Altın İspanya\'ya gidiyor.</p>', end: { n: 'İhanet', k: 'bad' } },
+    e_yalniz: { e: '🌅', t: '<p>Elinde bir avuç altınla küçük bir sandalla ayrılıyorsun. Zengin değilsin ama özgürsün.</p>', end: { n: 'Özgür', k: 'mid' } }
+  }
+});

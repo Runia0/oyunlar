@@ -1,0 +1,32 @@
+R.story({
+  id: 'vapur', name: 'Son Vapur', icon: '⛴️', color: '#f48fb1', desc: 'Dram · aşk · kararlar',
+  intro: 'İstanbul, son vapur. Yıllardır görmediğin eski dostun Deniz karşında oturuyor. Yarın başka bir ülkeye taşınıyor. Bu yolculuk 20 dakika sürecek.',
+  bg: 'radial-gradient(ellipse at top, #241823, #08060a 70%)',
+  stats: { cesaret: 1, zaman: 4 }, show: [['cesaret', '💗'], ['zaman', '⏱️']], lethal: ['zaman'], death: 'iskele', start: 'v1',
+  nodes: {
+    v1: { e: '🌊', t: '<p>Kadıköy\'den kalkan son vapur. Martılar, simit kokusu. Deniz seni görünce gülümsüyor: <i>"Sen misin? On yıl oldu…"</i></p>',
+      c: [{ t: 'Yanına otur', to: 'v2', fx: { zaman: -1 } }, { t: '"Merhaba" deyip uzak dur', to: 'v2u', fx: { zaman: -1 } }] },
+    v2u: { e: '🪑', t: '<p>İki sıra ötede oturuyorsun. Deniz camdan dışarı bakıyor. Arada bir sana dönüyor.</p>',
+      c: [{ t: 'Kalkıp yanına git', to: 'v2', fx: { cesaret: 1, zaman: -1 } }, { t: 'Oturduğun yerde kal', to: 'e_uzak' }] },
+    v2: { e: '☕', t: '<p><i>"Yarın Berlin\'e gidiyorum. İş teklifi. Bir daha dönmem belki."</i> Çay bardağını çeviriyor. <i>"Sen ne yapıyorsun bu aralar?"</i></p>',
+      c: [{ t: 'Dürüst ol: "Seni hiç unutamadım."', to: 'v3', fx: { cesaret: 2, zaman: -1 } }, { t: 'Hayatından bahset, havadan sudan konuş', to: 'v3h', fx: { zaman: -1 } }, { t: 'Eski bir anıyı hatırlat', to: 'v3a', fx: { zaman: -1 }, set: 'ani' }] },
+    v3a: { e: '📸', t: '<p><i>"Lise bitince Moda\'da sabahladığımız geceyi hatırlıyor musun?"</i> Deniz gülüyor: <i>"Sen o gece bana bir şey söyleyecektin ama söylemedin."</i></p>',
+      c: [{ t: 'O gece söyleyemediğini şimdi söyle', to: 'v3', fx: { cesaret: 2 } }, { t: 'Konuyu değiştir', to: 'v3h' }] },
+    v3h: { e: '🌆', t: '<p>Sohbet tatlı ama yüzeyde kalıyor. Vapur Karaköy\'e yaklaşıyor. Deniz saatine bakıyor.</p>',
+      timer: 10, to: 'iskele',
+      c: [{ t: '"Biraz daha konuşalım, Galata\'ya yürüyelim"', to: 'v4', min: { cesaret: 1 } }, { t: 'Vedalaş', to: 'e_veda' }] },
+    v3: { e: '💬', t: '<p>Deniz bir süre susuyor. Sonra: <i>"Ben de. Ama yarın gidiyorum. Bunu neden şimdi söylüyorsun?"</i></p>',
+      c: [{ t: '"Çünkü bir daha fırsatım olmayabilir."', to: 'v4' }, { t: '"Gitme."', to: 'v4g', fx: { cesaret: 1 } }] },
+    v4g: { e: '💔', t: '<p><i>"Bu benim için büyük bir fırsat. Gitmemi istemen haksızlık."</i> Gözleri dolu.</p>',
+      c: [{ t: 'Özür dile, kararına saygı duy', to: 'v4' }, { t: 'Israr et', to: 'e_kirgin' }] },
+    v4: { e: '🌉', t: '<p>Vapur iskeleye yanaşıyor. Galata Kulesi ışıklar içinde. Deniz elini uzatıyor: <i>"Bir saatimiz var."</i></p>',
+      c: [{ t: 'Berlin\'e gelmeyi teklif et', min: { cesaret: 3 }, to: 'e_berlin' }, { t: '"Dönünce ilk beni ara."', to: 'e_mektup' }, { t: 'Birlikte sabaha kadar yürüyün', nf: 'ani', to: 'e_moda' }] },
+    iskele: { e: '⚓', t: '<p>Vapur yanaşıyor, kalabalık sizi ayırıyor. Deniz kalabalığın içinde kayboluyor. Numarasını bile alamadın.</p>', end: { n: 'Kalabalık', k: 'bad' } },
+    e_uzak: { e: '🪟', t: '<p>Vapur yanaşıyor. Deniz kalkıp el sallıyor. Sen de sallıyorsun. Bu kadar.</p>', end: { n: 'İki sıra öte', k: 'bad' } },
+    e_veda: { e: '👋', t: '<p>Sarılıp vedalaşıyorsunuz. Güzel bir anı. Ama vapur uzaklaşırken içinde söylenmemiş bir cümle kalıyor.</p>', end: { n: 'Veda', k: 'mid' } },
+    e_kirgin: { e: '🥀', t: '<p>Deniz sessizce kalkıp gidiyor. Ertesi gün Berlin\'den tek satırlık bir mesaj: <i>"Keşke böyle bitmeseydi."</i></p>', end: { n: 'Kırgınlık', k: 'bad' } },
+    e_berlin: { e: '✈️', t: '<p>Üç ay sonra Berlin\'de, karla kaplı bir kafede oturuyorsunuz. <i>"O vapura binmeseydin?"</i> diye soruyor Deniz. Cevap vermiyorsun, sadece gülümsüyorsun.</p>', end: { n: 'Berlin', k: 'good' } },
+    e_mektup: { e: '💌', t: '<p>Her ay bir mektup geliyor Berlin\'den. Bir yıl sonra son mektup: <i>"Dönüyorum. Vapurda buluşalım."</i></p>', end: { n: 'Mektuplar', k: 'good' } },
+    e_moda: { e: '🌅', t: '<p>Sabaha kadar yürüyorsunuz, Moda\'da güneş doğarken oturuyorsunuz. On yıl önce yarım kalan cümle nihayet tamamlanıyor. Deniz yine gidiyor ama bu sefer geri döneceğini biliyorsun.</p>', end: { n: 'Moda\'da sabah', k: 'good' } }
+  }
+});

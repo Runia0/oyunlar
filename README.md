@@ -1,6 +1,6 @@
 # Runia0 Oyunlar
 
-Tek uygulamada **64 oyun**: 10 seçimli hikaye oyunu ve 54 oyun. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
+Tek uygulamada **100 oyun**: 20 seçimli hikaye oyunu ve 80 oyun. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
 
 ## 📖 Hikaye oyunları
 
@@ -18,6 +18,16 @@ Seçimlerinin kalıcı olduğu, zor ve çok sonlu hikayeler. İstatistikler (can
 | ⏳ | **Saatçi** | Zaman yolculuğu |
 | 🏝️ | **Issız Ada** | Hayatta kalma |
 | 🧱 | **72 Saat** | Deprem, enkaz altında hayatta kalma (gerçek güvenlik bilgileriyle) |
+| 🕴️ | **Gölge Şehir** | Mafya draması |
+| 🪖 | **Son Siper** | Savaş, siperde hayatta kalma |
+| ⛴️ | **Son Vapur** | İstanbul'da romantik dram |
+| 🔴 | **Kızıl Koloni** | Mars kolonisinde kriz |
+| 🕳️ | **Kör Kuyu** | Köy korkusu |
+| ⚖️ | **Yapay Zekâ Mahkemesi** | Gelecekte bir yapay zekâyı savun |
+| 🏴‍☠️ | **Korsan Adası** | Hazine, isyan ve ihanet |
+| 🕶️ | **Casus: İstanbul 1972** | Soğuk savaş, çifte ajan |
+| 🏰 | **Kuşatma** | Kaleyi 4 gün ayakta tut |
+| 🛗 | **Asansör** | 27. katta mahsur, biri yalan söylüyor |
 
 Yeni hikaye eklemek için `games/hikaye_motoru.js` dosyasının başındaki formatı kullan: `R.story({ ... })`.
 
@@ -79,6 +89,32 @@ Yeni hikaye eklemek için `games/hikaye_motoru.js` dosyasının başındaki form
 | 🚰 | **Boru Ustası** | Boruları döndür, suyu evlere ulaştır |
 | 🫧 | **Top Atar** | Renkleri eşleştir, patlat |
 | 🎈 | **Balon Patlat** | Doğru renkteki balonları patlat |
+| ♞ | **Satranç** | Bilgisayara karşı 3 zorluk; rok, geçerken alma, terfi |
+| 🃏 | **Pişti** | Klasik Türk kâğıt oyunu, 151 puan |
+| 🧟 | **Zombi Gecesi** | İki parmakla nişan al, dalgalarca zombi |
+| 👻 | **Hayalet Kovalamaca** | Labirentte noktaları ye, hayaletlerden kaç |
+| 👾 | **Uzaylı İstilası** | Klasik uzay savunması, siperler ve UFO |
+| 🌀 | **Labirent** | Sonsuz büyüyen labirentler, sisli bölümler |
+| 🏀 | **Basket Atışı** | Kaydırarak at, hareketli pota |
+| ⚽ | **Penaltı** | 5'er penaltı: hem vur hem kurtar |
+| 🏒 | **Hava Hokeyi** | Her galibiyette zorlaşan bilgisayar |
+| 🎳 | **Bowling** | Falsolu atış, gerçek strike/spare puanlaması |
+| 🎯 | **Dart 301** | 301'den tam sıfıra in |
+| 🎵 | **Ritim** | 4 şeritli nota oyunu, hızlanan tempo |
+| 🌌 | **Tünel** | Dönen tünelde engellerden kaç |
+| 🏎️ | **Gece Yarışı** | Virajlı, tepeli sahte 3D yarış |
+| 🔢 | **Sayı Avcısı** | Gizli 4 rakamı +/− ipuçlarıyla bul |
+| 🔤 | **Anagram** | Karışık harflerden kelimeyi kur |
+| 🎨 | **Renk Tuzağı** | Yazıya değil renge bak (Stroop) |
+| 🔍 | **Sayı Avı** | 1'den 25'e sırayla dokun |
+| ✊ | **Taş Kâğıt Makas** | Seni öğrenen yapay zekâya karşı |
+| ⚫ | **Takuzu** | Tek çözümlü ikili mantık bulmacası |
+| 🟪 | **Mozaik** | Tüm tahtayı hamle sınırında tek renge boya |
+| 💥 | **Patlat** | Aynı renk grupları patlat, tahtayı temizle |
+| 🏳️ | **Bayrak Bil** | 70 ülkenin bayrağı |
+| 🏛️ | **Başkentler** | 60 ülkenin başkenti |
+| 🚘 | **Plaka Bil** | 81 ilin plakası |
+| 🇹🇷 | **Türkiye Bilgi** | Coğrafya, tarih ve kültür soruları |
 
 Menüdeki filtrelerle oyunları Aksiyon, Bulmaca, Masa & Kart ve Kelime & Zekâ olarak ayırabilirsin. Rekorlar ve kaldığın yer cihazda saklanıyor. Ses sağ üstteki 🔊 düğmesiyle açılıp kapanıyor.
 

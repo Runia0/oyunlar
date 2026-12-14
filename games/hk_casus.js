@@ -1,0 +1,31 @@
+R.story({
+  id: 'casus', name: 'Casus: İstanbul 1972', icon: '🕶️', color: '#90caf9', desc: 'Soğuk savaş · çifte ajan',
+  intro: '1972. Pera Palas Oteli. Bir mikrofilm el değiştirecek ve iki tarafın ajanları peşinde. Örtün açığa çıkarsa oyun biter.',
+  bg: 'radial-gradient(ellipse at top, #141c26, #050709 70%)',
+  stats: { ortu: 3, bilgi: 0 }, show: [['ortu', '🎭'], ['bilgi', '🗂️']], lethal: ['ortu'], death: 'olum', start: 'c1',
+  nodes: {
+    c1: { e: '🏨', t: '<p>Pera Palas\'ın barı. Bağlantın <b>Madam Irina</b> karşında: <i>"Mikrofilm, 312 numaralı odadaki İngiliz\'de. Sabaha kadar onu almalısın. Bir şey daha: aramızda bir hain var."</i></p>',
+      c: [{ t: 'Barmene İngiliz\'i sor', to: 'c2', fx: { bilgi: 1 } }, { t: 'Doğrudan 312\'ye çık', to: 'c3' }, { t: 'Irina\'yı izle', to: 'c2i', set: 'irina' }] },
+    c2i: { e: '👀', t: '<p>Irina bardan çıkınca telefon kulübesine giriyor. Rusça değil, <b>İngilizce</b> konuşuyor.</p>',
+      c: [{ t: 'Not al', to: 'c3', fx: { bilgi: 2 } }] },
+    c2: { e: '🍸', t: '<p>Barmen bahşişi alıp fısıldıyor: <i>"İngiliz bey her gece 23:00\'de terasta sigara içer. Odası boş kalır."</i></p>',
+      c: [{ t: '23:00\'ü bekle', to: 'c3', get: 'Zamanlama' }] },
+    c3: { e: '🚪', t: '<p>312 numaralı oda. Kapı kilitli. Koridorun ucunda bir kat görevlisi.</p>',
+      timer: 10, to: 'c3t',
+      c: [{ t: 'Maymuncukla aç', to: 'c4', ch: 0.6, fail: 'c3f' }, { t: 'Oda boşken gir', need: 'Zamanlama', to: 'c4' }, { t: 'Kat görevlisine rüşvet ver', to: 'c4', fx: { ortu: -1 } }] },
+    c3t: { e: '🛎️', t: '<p>Kat görevlisi yanına geliyor: <i>"Yardımcı olabilir miyim efendim?"</i></p>',
+      c: [{ t: '"Yanlış kat" de, uzaklaş', to: 'c3', fx: { ortu: -1 } }] },
+    c3f: { e: '🔐', t: '<p>Maymuncuk kırıldı. Odadan bir ses: <i>"Kim var orada?"</i></p>',
+      c: [{ t: 'Oda servisi taklidi yap', to: 'c4', ch: 0.5, fail: 'olum', fx: { ortu: -1 } }, { t: 'Kaç', to: 'c1', fx: { ortu: -1 } }] },
+    c4: { e: '🎞️', t: '<p>Odadasın. Mikrofilm bavulun çift tabanında. Yanında bir not: <i>"Irina bizim adamımız. Teslimat Galata Köprüsü, 05:00."</i></p>',
+      c: [{ t: 'Mikrofilmi al', to: 'c5', get: 'Mikrofilm', fx: { bilgi: 1 } }, { t: 'Mikrofilmin fotoğrafını çek, bırak', to: 'c5', fx: { bilgi: 2 }, set: 'kopya' }] },
+    c5: { e: '🌉', t: '<p>Sabah 05:00. Galata Köprüsü. Bir yanda Irina, bir yanda İngiliz ajanı. İkisi de mikrofilmi bekliyor. İkisi de silahlı.</p>',
+      c: [{ t: 'Mikrofilmi kendi tarafına teslim et', need: 'Mikrofilm', to: 'e_gorev' }, { t: 'Irina\'nın hain olduğunu açıkla', nf: 'irina', min: { bilgi: 3 }, to: 'e_hain' }, { t: 'Mikrofilmi denize at', need: 'Mikrofilm', to: 'e_tarafsiz' }, { t: 'İki tarafa da kopyayı sat', nf: 'kopya', to: 'e_cifte' }, { t: 'Sis içinde kaybol', to: 'e_kayip', ch: 0.6, fail: 'olum' }] },
+    olum: { e: '🌫️', t: '<p>Bir kurşun. Boğazın soğuk suları. Ertesi gün gazetelerde: <i>"Galata\'da kimliği belirsiz bir turist…"</i></p>', end: { n: 'Kimliği belirsiz', k: 'bad' } },
+    e_gorev: { e: '🎖️', t: '<p>Mikrofilm güvenli ellerde. Görev tamam. Ama Irina\'nın bakışlarından bir şeylerin ters gittiğini hissediyorsun.</p>', end: { n: 'Görev tamam', k: 'mid' } },
+    e_hain: { e: '🕵️', t: '<p>Kanıtlarla Irina\'nın çifte ajan olduğunu açıklıyorsun. Hem mikrofilm korunuyor hem de yıllardır sızan bilgilerin kaynağı bulunuyor. İstanbul\'un en iyi ajanı sensin.</p>', end: { n: 'Hainin maskesi', k: 'good' } },
+    e_tarafsiz: { e: '🌊', t: '<p>Mikrofilm Boğaz\'ın dibine gidiyor. İki taraf da eli boş dönüyor. Belki de bu, binlerce insanın hayatını kurtardı. Kimse bilmeyecek.</p>', end: { n: 'Boğaz\'ın sırrı', k: 'good' } },
+    e_cifte: { e: '💰', t: '<p>Kopyayı iki tarafa da sattın. Zenginsin. Ama artık her iki taraf da seni arıyor. Ömrün boyunca arkana bakacaksın.</p>', end: { n: 'Çifte ajan', k: 'mid' } },
+    e_kayip: { e: '🚢', t: '<p>Sabah vapuruyla Asya yakasına geçiyorsun. Bir daha kimse seni görmüyor. Yeni bir isim, yeni bir hayat.</p>', end: { n: 'Kayıp', k: 'mid' } }
+  }
+});

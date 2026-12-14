@@ -1,0 +1,33 @@
+R.story({
+  id: 'kuyu', name: 'Kör Kuyu', icon: '🕳️', color: '#a1887f', desc: 'Köy korkusu · lanet',
+  intro: 'Dedenin köyüne cenaze için gittin. Köylüler seni görünce fısıldaşıyor. Köyün ortasındaki kuyu yıllardır kapalı. Aklın biterse kuyu seni çağırır.',
+  bg: 'radial-gradient(ellipse at top, #1f1a14, #070605 70%)',
+  stats: { akil: 4 }, show: [['akil', '🧠']], lethal: ['akil'], death: 'olum', start: 'q1',
+  nodes: {
+    q1: { e: '⚱️', t: '<p>Cenazeden sonra muhtar yanına geliyor: <i>"Deden kuyunun bekçisiydi. Artık sıra sende. Gece kuyunun yanına gitme, kim çağırırsa çağırsın."</i></p>',
+      c: [{ t: 'Dedenin evini araştır', to: 'q2' }, { t: 'Muhtara kuyunun hikâyesini sor', to: 'q1m' }, { t: 'Saçmalık, köyden hemen ayrıl', to: 'e_kacis' }] },
+    q1m: { e: '👴', t: '<p><i>"Kırk yıl önce bir kız kuyuya düştü. Kimse çıkaramadı. O günden beri her yeni ayda biri kuyunun başında bulunur. Deden onu durdurmanın yolunu biliyordu."</i></p>',
+      c: [{ t: 'Dedenin evine git', to: 'q2', set: 'hikaye' }] },
+    q2: { e: '🏚️', t: '<p>Dedenin evinde duvarda eski bir harita, sandıkta bir fener ve bir defter var. Defterin son sayfası yırtılmış.</p>',
+      c: [{ t: 'Feneri al', to: 'q3', get: 'Fener' }, { t: 'Defteri oku', to: 'q2d' }] },
+    q2d: { e: '📓', t: '<p><i>"Kızın adı Gülsüm. Ona kızgınlıkla değil, adıyla seslen. Bebeğini kuyuya at, rahat bulsun."</i> Sandıkta küçük, eski bir bez bebek var.</p>',
+      c: [{ t: 'Bebeği ve feneri al', to: 'q3', get: 'Bebek', set: 'isim' }] },
+    q3: { e: '🌑', t: '<p>Gece yarısı. Pencereden bakıyorsun: kuyunun başında bir siluet. Sonra senin adın, çok tanıdık bir sesle.</p>',
+      timer: 10, to: 'q3t',
+      c: [{ t: 'Fenerle dışarı çık', need: 'Fener', to: 'q4' }, { t: 'Karanlıkta dışarı çık', to: 'q4', fx: { akil: -2 } }, { t: 'Perdeyi kapat, sabahı bekle', to: 'q3b' }] },
+    q3t: { e: '🚪', t: '<p>Kapı kendi kendine açılıyor. Ayakların seni kuyuya doğru götürüyor.</p>',
+      c: [{ t: 'Direnmeye çalış', to: 'q4', fx: { akil: -2 } }] },
+    q3b: { e: '🌫️', t: '<p>Sabaha kadar kapı çalınıyor. Sabah komşunun kızı kuyunun başında, gözleri açık ama seni tanımıyor.</p>',
+      c: [{ t: 'Bu gece kuyuya git', to: 'q4', fx: { akil: -1 } }, { t: 'Köyü terk et', to: 'e_suclu' }] },
+    q4: { e: '🪣', t: '<p>Kuyunun kapağı açık. İçinden ıslak bir ses: <i>"Üşüyorum…"</i> Kuyunun kenarında küçük, beyaz eller beliriyor.</p>',
+      c: [{ t: '"Gülsüm?" diye seslen', nf: 'isim', to: 'q5' }, { t: 'Bebeği kuyuya bırak', need: 'Bebek', to: 'e_huzur' }, { t: 'Kapağı kapatmaya çalış', to: 'e_bekci', ch: 0.5, fail: 'olum' }, { t: 'Kuyuya eğil, içine bak', to: 'olum', fx: { akil: -3 } }] },
+    q5: { e: '👧', t: '<p>Eller duruyor. <i>"Adımı kimse söylemedi kırk yıldır."</i> Ağlayan bir çocuk sesi.</p>',
+      c: [{ t: 'Bebeğini ona ver', need: 'Bebek', to: 'e_mukemmel' }, { t: 'Ona hikâyesini anlat', nf: 'hikaye', to: 'e_huzur' }, { t: 'Söz ver: "Seni unutmayacağız."', to: 'e_bekci' }] },
+    olum: { e: '🕳️', t: '<p>Sabah köylüler kuyunun başında yeni bir bekçi buluyor. Gözleri açık, dudakları bir ninni mırıldanıyor.</p>', end: { n: 'Kuyunun sesi', k: 'bad' } },
+    e_kacis: { e: '🚗', t: '<p>Köyden ayrılıyorsun. Bir ay sonra muhtar arıyor: <i>"Bu sabah kuyunun başında biri daha bulundu."</i></p>', end: { n: 'Arkana bakmadan', k: 'bad' } },
+    e_suclu: { e: '🛣️', t: '<p>Şehre dönüyorsun. Ama her yeni ayda, uykunda birinin seni adınla çağırdığını duyuyorsun.</p>', end: { n: 'Suçluluk', k: 'mid' } },
+    e_bekci: { e: '🔒', t: '<p>Kuyunun kapağını kapatıyorsun, kilitliyorsun. Dedenin yaptığı gibi. Artık bekçi sensin. Lanet sürüyor ama köy güvende.</p>', end: { n: 'Yeni bekçi', k: 'mid' } },
+    e_huzur: { e: '🕊️', t: '<p>Kuyudan gelen ses yavaşça susuyor. Sabah kuyunun içi kurumuş, dibinde kır çiçekleri açmış.</p>', end: { n: 'Huzur', k: 'good' } },
+    e_mukemmel: { e: '🌼', t: '<p>Gülsüm bebeğine sarılıyor ve ilk kez gülüyor. Sabah köyün çocukları kuyunun başında oyun oynuyor. Kırk yıl sonra ilk kez kimse korkmuyor.</p>', end: { n: 'Gülsüm', k: 'good' } }
+  }
+});

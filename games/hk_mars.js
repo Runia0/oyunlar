@@ -1,0 +1,32 @@
+R.story({
+  id: 'mars', name: 'Kızıl Koloni', icon: '🔴', color: '#ff7043', desc: 'Bilim kurgu · liderlik',
+  intro: 'Mars\'taki ilk koloninin lideri sensin. 40 kişi, bir sera ve bitmek üzere olan su. Güç ya da halkın güveni sıfıra inerse koloni çöker.',
+  bg: 'radial-gradient(ellipse at top, #2e140d, #0b0504 70%)',
+  stats: { guc: 3, guven: 3 }, show: [['guc', '⚡'], ['guven', '👥']], lethal: ['guc', 'guven'], death: 'olum', start: 'k1',
+  nodes: {
+    k1: { e: '🌪️', t: '<p>Kum fırtınası güneş panellerinin yarısını kapladı. Mühendis <b>Ece</b>: <i>"Ya seraya güç veririz ya da su arıtıcıya. İkisine birden yetmez."</i></p>',
+      c: [{ t: 'Seraya güç ver (yiyecek)', to: 'k2', fx: { guven: -1 }, set: 'sera' }, { t: 'Su arıtıcıya güç ver', to: 'k2', fx: { guven: -1 }, set: 'su' }, { t: 'Fırtınada dışarı çıkıp panelleri temizle', to: 'k1d', ch: 0.5, fail: 'k1f' }] },
+    k1d: { e: '🧑‍🚀', t: '<p>Rüzgâr seni savuruyor ama panelleri temizlemeyi başarıyorsun. Güç geri geldi! Koloni seni alkışlıyor.</p>',
+      c: [{ t: 'İçeri dön', to: 'k2', fx: { guc: 1, guven: 1 } }] },
+    k1f: { e: '⚠️', t: '<p>Bir rüzgâr seni yere çarpıyor, kaskın çatladı. Ece seni içeri çekiyor.</p>',
+      c: [{ t: 'Toparlan', to: 'k2', fx: { guc: -1 } }] },
+    k2: { e: '🧊', t: '<p>Keşif ekibi kuzeyde, bir kraterin altında <b>donmuş su</b> buldu. Ama Dünya\'dan gelen emir açık: <i>"Krater, bilimsel araştırma için koruma altında. Dokunmayın."</i></p>',
+      c: [{ t: 'Emre uy, suyu kullanma', to: 'k3', fx: { guven: -1 } }, { t: 'Suyu çıkar, koloniyi kurtar', to: 'k3', fx: { guc: 1 }, set: 'krater' }, { t: 'Dünya\'yla müzakere et', to: 'k3', ch: 0.5, fail: 'k3', set: 'izin' }] },
+    k3: { e: '🦠', t: '<p>Serada bilinmeyen bir mikroorganizma bulundu. Bitkileri hızla büyütüyor ama iki kişi hastalandı.</p>',
+      timer: 12, to: 'k3t',
+      c: [{ t: 'Serayı karantinaya al', to: 'k4', fx: { guc: -1 } }, { t: 'Araştırmaya devam et', to: 'k4', ch: 0.5, fail: 'k3f', get: 'Örnek' }, { t: 'Hastaları izole et, serayı koru', to: 'k4', fx: { guven: -1 } }] },
+    k3t: { e: '🤒', t: '<p>Karar veremeden hastalık beş kişiye yayıldı.</p>',
+      c: [{ t: 'Hemen karantina', to: 'k4', fx: { guven: -2 } }] },
+    k3f: { e: '😷', t: '<p>Araştırma ekibinden biri de hastalandı. Panik yayılıyor.</p>',
+      c: [{ t: 'Halka açıklama yap', to: 'k4', fx: { guven: -1 } }] },
+    k4: { e: '🛸', t: '<p>Dünya\'dan mesaj: <i>"İkmal gemisi 3 ay gecikecek."</i> Koloni toplanmış, gözler sende.</p>',
+      c: [{ t: 'Örnekteki mikroorganizmayla seraları büyüt', need: 'Örnek', to: 'e_bilim' }, { t: 'Krater suyuyla yeni seralar kur', nf: 'krater', to: 'e_bagimsiz' }, { t: 'İzinli krater suyuyla dayanın', nf: 'izin', to: 'e_iyi' }, { t: 'Herkes için tayınlamayı başlat', to: 'k5' }] },
+    k5: { e: '📉', t: '<p>Üç ay boyunca yarım tayın. İnsanlar zayıf ama hayatta.</p>',
+      c: [{ t: 'Dayan', min: { guven: 2 }, to: 'e_dayanis' }, { t: 'Dayan', to: 'olum' }] },
+    olum: { e: '🌑', t: '<p>Koloni sessizce karanlığa gömülüyor. Gelecek ikmal gemisi Mars\'ta sadece bir sinyal buluyor: <i>"Denedik."</i></p>', end: { n: 'Sessiz koloni', k: 'bad' } },
+    e_bilim: { e: '🌱', t: '<p>Mikroorganizmanın hastalık yapan türünü ayırmayı başarıyorsunuz. Mars\'ta ilk kez seralar ihtiyaçtan fazla ürün veriyor. Dünya\'daki bilim dergileri senin koloninden bahsediyor.</p>', end: { n: 'Mars\'ın bahçesi', k: 'good' } },
+    e_bagimsiz: { e: '🏴', t: '<p>Koloni krater suyuyla büyüdü, ama Dünya kuralları çiğnediğiniz için desteği kesti. Artık kendi başınızasınız. Bağımsız Mars\'ın ilk günü.</p>', end: { n: 'Bağımsız Mars', k: 'mid' } },
+    e_iyi: { e: '🤝', t: '<p>Dünya\'yla anlaşma sayesinde krater hem korundu hem kullanıldı. İkmal gemisi geldiğinde koloni sağlıklıydı.</p>', end: { n: 'Diplomat', k: 'good' } },
+    e_dayanis: { e: '🛬', t: '<p>İkmal gemisi indiğinde herkes zayıf ama hayatta. Kimse kimseyi geride bırakmadı.</p>', end: { n: 'Dayanışma', k: 'good' } }
+  }
+});
