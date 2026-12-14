@@ -1,6 +1,7 @@
 // Modern tarayıcılar için çevrimdışı önbellek (iOS 9 bunun yerine offline.appcache kullanır)
-var CACHE = 'oyunlar-v4';
-var GAMES = ['2048', 'yilan', 'bloklar', 'mayin', 'sudoku', 'kelime', 'kanat', 'tugla', 'hafiza',
+var CACHE = 'oyunlar-v5';
+var GAMES = ['_hikaye', 'hk_golge', 'hk_vardiya', 'hk_galata', 'hk_ada', 'hk_kis', 'hk_kosk', 'hk_kacis', 'hk_saatci', 'hk_issiz', 'hk_enkaz',
+  '2048', 'yilan', 'bloklar', 'mayin', 'sudoku', 'kelime', 'kanat', 'tugla', 'hafiza',
   'xox', 'dortlu', 'kaydirmaca', 'kostebek', 'renk', 'isiklar', 'pong', 'ters',
   'adam', 'nonogram', 'kelimeavi', 'sifre', 'su', 'yalniz', 'hanoi', 'matematik', 'reversi', 'mangala', 'solitaire', 'kutu', 'dama', 'uzay', 'kule', 'zipla', 'seker', 'siyahkare', 'kosu', 'yolugec', 'kum', 'refleks'];
 var FILES = ['./', 'index.html', 'style.css', 'core.js', 'icon-180.png', 'logo.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest']

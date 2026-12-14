@@ -1,6 +1,25 @@
 # Runia0 Oyunlar
 
-Tek uygulamada **39 oyun**. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
+Tek uygulamada **49 oyun**: 10 seçimli hikaye oyunu ve 39 oyun. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
+
+## 📖 Hikaye oyunları
+
+Seçimlerinin kalıcı olduğu, zor ve çok sonlu hikayeler. İstatistikler (can, akıl, gizlilik…), envanter, süreli kararlar, zar atılan riskli hamleler ve kalıcı ölüm var. Bulduğun sonlar kaydedilir.
+
+| | Hikaye | Tür |
+|---|---|---|
+| 💻 | **Kod Adı: Gölge** | Hacker gerilimi, 11 son |
+| ⛽ | **Gece Vardiyası** | Psikolojik korku |
+| 🕵️ | **Galata'da Cinayet** | Dedektif, ipucu topla, katili bul |
+| 🛰️ | **Halley-7** | Uzay gerilimi, yapay zekâ |
+| 🧟 | **Son Kış: Erzurum** | Salgın, hayatta kalma |
+| 🏚️ | **Kuzguncuk Köşkü** | Gotik gizem |
+| ⛓️ | **Blok C'den Kaçış** | Hapishane kaçışı |
+| ⏳ | **Saatçi** | Zaman yolculuğu |
+| 🏝️ | **Issız Ada** | Hayatta kalma |
+| 🧱 | **72 Saat** | Deprem, enkaz altında hayatta kalma (gerçek güvenlik bilgileriyle) |
+
+Yeni hikaye eklemek için `games/_hikaye.js` dosyasının başındaki formatı kullan: `R.story({ ... })`.
 
 ## Oyunlar
 

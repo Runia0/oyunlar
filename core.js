@@ -287,7 +287,7 @@
 
   // Kategoriler: oyun kaydında cat verilmemişse buradan bulunur
   var FILTERS = [
-    { id: 'hepsi', name: 'Hepsi' }, { id: 'aksiyon', name: '⚡ Aksiyon' }, { id: 'bulmaca', name: '🧩 Bulmaca' },
+    { id: 'hepsi', name: 'Hepsi' }, { id: 'hikaye', name: '📖 Hikaye' }, { id: 'aksiyon', name: '⚡ Aksiyon' }, { id: 'bulmaca', name: '🧩 Bulmaca' },
     { id: 'masa', name: '♟️ Masa & Kart' }, { id: 'kelime', name: '🔤 Kelime & Zekâ' }
   ];
   var DEFAULT_CAT = {

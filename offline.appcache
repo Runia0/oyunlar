@@ -1,10 +1,21 @@
 CACHE MANIFEST
-# Runia0 Oyunlar — v4 (dosyaları değiştirince bu sürümü artır)
+# Runia0 Oyunlar — v5 (dosyaları değiştirince bu sürümü artır)
 
 CACHE:
 index.html
 style.css
 core.js
+games/_hikaye.js
+games/hk_golge.js
+games/hk_vardiya.js
+games/hk_galata.js
+games/hk_ada.js
+games/hk_kis.js
+games/hk_kosk.js
+games/hk_kacis.js
+games/hk_saatci.js
+games/hk_issiz.js
+games/hk_enkaz.js
 games/2048.js
 games/yilan.js
 games/bloklar.js
