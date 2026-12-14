@@ -1,9 +1,10 @@
 // Modern tarayıcılar için çevrimdışı önbellek (iOS 9 bunun yerine offline.appcache kullanır)
-var CACHE = 'oyunlar-v9';
+var CACHE = 'oyunlar-v10';
 var GAMES = ['hikaye_motoru', 'hk_golge', 'hk_vardiya', 'hk_galata', 'hk_ada', 'hk_kis', 'hk_kosk', 'hk_kacis', 'hk_saatci', 'hk_issiz', 'hk_enkaz',
   '2048', 'yilan', 'bloklar', 'mayin', 'sudoku', 'kelime', 'kanat', 'tugla', 'hafiza',
   'xox', 'dortlu', 'kaydirmaca', 'kostebek', 'renk', 'isiklar', 'pong', 'ters',
-  'adam', 'nonogram', 'kelimeavi', 'sifre', 'su', 'yalniz', 'hanoi', 'matematik', 'reversi', 'mangala', 'solitaire', 'kutu', 'dama', 'uzay', 'kule', 'zipla', 'seker', 'siyahkare', 'kosu', 'yolugec', 'kum', 'refleks'];
+  'adam', 'nonogram', 'kelimeavi', 'sifre', 'su', 'yalniz', 'hanoi', 'matematik', 'reversi', 'mangala', 'solitaire', 'kutu', 'dama', 'uzay', 'kule', 'zipla', 'seker', 'siyahkare', 'kosu', 'yolugec', 'kum', 'refleks',
+  'jet', 'asteroit', 'golf', 'tank', 'savunma', 'trafik', 'atestopu', 'helikopter', 'dilim', 'okcu', 'blokpatlat', 'sokoban', 'boru', 'topatar', 'balon'];
 var FILES = ['./', 'index.html', 'style.css', 'core.js', 'icon-180.png', 'logo.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest']
   .concat(GAMES.map(function (g) { return 'games/' + g + '.js'; }));
 

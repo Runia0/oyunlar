@@ -361,8 +361,16 @@
   $('back').addEventListener('click', closeGame, false);
 
   // Ana ekrandan açılınca sayfanın lastik gibi kaymasını engelle (menü listesi hariç)
+  // (kaydırılabilir alanlar hariç: hikaye metni, seçimler, açılır pencereler)
+  function scrollable(t) {
+    while (t && t !== document.body) {
+      if (t.id === 'overlay' || (t.className && /(^| )(hk-scene|hk-choices|scroll)( |$)/.test(t.className))) return t.scrollHeight > t.clientHeight || t.id === 'overlay';
+      t = t.parentNode;
+    }
+    return false;
+  }
   document.addEventListener('touchmove', function (e) {
-    if (gameEl.style.display !== 'none') e.preventDefault();
+    if (gameEl.style.display !== 'none' && !scrollable(e.target)) e.preventDefault();
   }, false);
 
   R.init = function () {

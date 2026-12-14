@@ -422,3 +422,6 @@ canvas { display: block; border-radius: 10px; }
 @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @-webkit-keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+#overlay { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.ov-text div[style*='overflow-y:auto'] { -webkit-overflow-scrolling: touch; }

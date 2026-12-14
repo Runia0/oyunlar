@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Runia0 Oyunlar — v9 (dosyaları değiştirince bu sürümü artır)
+# Runia0 Oyunlar — v10 (dosyaları değiştirince bu sürümü artır)
 
 CACHE:
 index.html
@@ -55,6 +55,21 @@ games/kosu.js
 games/yolugec.js
 games/kum.js
 games/refleks.js
+games/jet.js
+games/asteroit.js
+games/golf.js
+games/tank.js
+games/savunma.js
+games/trafik.js
+games/atestopu.js
+games/helikopter.js
+games/dilim.js
+games/okcu.js
+games/blokpatlat.js
+games/sokoban.js
+games/boru.js
+games/topatar.js
+games/balon.js
 icon-180.png
 logo.png
 

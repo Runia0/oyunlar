@@ -1,6 +1,6 @@
 # Runia0 Oyunlar
 
-Tek uygulamada **49 oyun**: 10 seçimli hikaye oyunu ve 39 oyun. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
+Tek uygulamada **64 oyun**: 10 seçimli hikaye oyunu ve 54 oyun. Saf HTML, CSS ve JavaScript ile yazıldı, hiçbir kütüphane kullanmıyor. **İnternetsiz** çalışıyor ve **iPhone 4S (iOS 9)** gibi eski cihazlarda da açılıyor.
 
 ## 📖 Hikaye oyunları
 
@@ -64,6 +64,21 @@ Yeni hikaye eklemek için `games/hikaye_motoru.js` dosyasının başındaki form
 | 🐔 | **Yolu Geç** | Arabalardan ve nehirden geç |
 | ⏳ | **Kum Havuzu** | Kum, su, ateş, lav, bitki simülasyonu |
 | ⚡ | **Refleks** | Tepki süreni milisaniyeyle ölç |
+| 🎒 | **Jet Kaçış** | Jetpack ile kaç: elektrik çubukları, füzeler, lazerler, görevler, dükkân |
+| ☄️ | **Asteroit** | Kayaları parçala |
+| ⛳ | **Mini Golf** | 18 delik, su ve hareketli engeller |
+| 💣 | **Tank Düellosu** | Açı, güç, rüzgâr; patlayan arazi |
+| 🎆 | **Şehir Savunması** | Füzeleri havada vur |
+| 🏎️ | **Trafik Avcısı** | Otoyolda makas at, nitro |
+| 🔺 | **Ateş Topu** | Tek tuş, 30 bölüm |
+| 🚁 | **Mağara Helikopteri** | Daralan mağarada uç |
+| 🍉 | **Dilim** | Meyveleri kes, bombalardan kaç |
+| 🏹 | **Okçu** | Rüzgârlı okçuluk |
+| 🟪 | **Blok Patlat** | Parçaları yerleştir, satırları patlat |
+| 📦 | **Kutu İtme** | Sokoban, sonsuz ve hep çözülebilir bölümler |
+| 🚰 | **Boru Ustası** | Boruları döndür, suyu evlere ulaştır |
+| 🫧 | **Top Atar** | Renkleri eşleştir, patlat |
+| 🎈 | **Balon Patlat** | Doğru renkteki balonları patlat |
 
 Menüdeki filtrelerle oyunları Aksiyon, Bulmaca, Masa & Kart ve Kelime & Zekâ olarak ayırabilirsin. Rekorlar ve kaldığın yer cihazda saklanıyor. Ses sağ üstteki 🔊 düğmesiyle açılıp kapanıyor.
 
