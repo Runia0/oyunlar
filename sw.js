@@ -1,5 +1,5 @@
 // Modern tarayıcılar için çevrimdışı önbellek (iOS 9 bunun yerine offline.appcache kullanır)
-var CACHE = 'oyunlar-v11';
+var CACHE = 'oyunlar-v12';
 var GAMES = ['hikaye_motoru', 'hk_golge', 'hk_vardiya', 'hk_galata', 'hk_ada', 'hk_kis', 'hk_kosk', 'hk_kacis', 'hk_saatci', 'hk_issiz', 'hk_enkaz', 'hk_sehir', 'hk_siper', 'hk_vapur', 'hk_mars', 'hk_kuyu', 'hk_mahkeme', 'hk_korsan', 'hk_casus', 'hk_kale', 'hk_asansor',
   '2048', 'yilan', 'bloklar', 'mayin', 'sudoku', 'kelime', 'kanat', 'tugla', 'hafiza',
   'xox', 'dortlu', 'kaydirmaca', 'kostebek', 'renk', 'isiklar', 'pong', 'ters',
