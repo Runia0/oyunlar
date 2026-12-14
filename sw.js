@@ -1,5 +1,5 @@
 // Modern tarayıcılar için çevrimdışı önbellek (iOS 9 bunun yerine offline.appcache kullanır)
-var CACHE = 'oyunlar-v6';
+var CACHE = 'oyunlar-v7';
 var GAMES = ['_hikaye', 'hk_golge', 'hk_vardiya', 'hk_galata', 'hk_ada', 'hk_kis', 'hk_kosk', 'hk_kacis', 'hk_saatci', 'hk_issiz', 'hk_enkaz',
   '2048', 'yilan', 'bloklar', 'mayin', 'sudoku', 'kelime', 'kanat', 'tugla', 'hafiza',
   'xox', 'dortlu', 'kaydirmaca', 'kostebek', 'renk', 'isiklar', 'pong', 'ters',
@@ -8,7 +8,10 @@ var FILES = ['./', 'index.html', 'style.css', 'core.js', 'icon-180.png', 'logo.p
   .concat(GAMES.map(function (g) { return 'games/' + g + '.js'; }));
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
+  // tarayıcının HTTP önbelleğini atla, her dosyanın en yenisini indir
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); }));
+  }));
   self.skipWaiting();
 });
 self.addEventListener('activate', function (e) {
@@ -20,7 +23,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(function (r) {
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(function (r) {
       var copy = r.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       return r;
