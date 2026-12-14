@@ -367,8 +367,20 @@
 
   R.init = function () {
     buildMenu();
+    // Yeni sürüm indirildiyse sayfayı kendiliğinden yenile (eski önbellekte takılı kalmasın)
+    var ac = window.applicationCache;
+    if (ac && !('serviceWorker' in navigator)) {
+      ac.addEventListener('updateready', function () {
+        try { ac.swapCache(); } catch (e) { /* yoksay */ }
+        window.location.reload();
+      }, false);
+    }
     if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-      navigator.serviceWorker.register('sw.js').catch(function () { /* yoksay */ });
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (hadController) window.location.reload();
+      });
+      navigator.serviceWorker.register('sw.js').then(function (reg) { reg.update(); }).catch(function () { /* yoksay */ });
     }
   };
 })();
